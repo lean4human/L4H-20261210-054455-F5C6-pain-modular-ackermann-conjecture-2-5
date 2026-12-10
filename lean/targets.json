@@ -24,6 +24,30 @@
           "value": "该猜想把深度为 3 时的吸收现象推广到每个更高的深度，同时保持阈值至多为指数 $k$，吸收值为 $2^k-3$。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition includes zero depth and zero input. The claim includes k = 3 and m = 3 and the tail endpoint n = τ. A threshold of zero is eligible.",
+        "correspondence": {
+          "conclusion": "For every natural input n ≥ τ, the map takes the value 2^k − 3 at modulus 2^k and depth m.",
+          "correspondence": "The recursion equations are converted to successor indices by Nat.rec. The quantifiers and equality in wishpool_target_prop follow the order of Conjecture 2.5.",
+          "definitions": "The zero row uses the least nonnegative remainder of n + 1. Successor rows begin with the preceding row at one and iterate that row on the previous value.",
+          "hypotheses": "Exponent k and depth m are natural numbers with k ≥ 3 and m ≥ 3, modulus is 2^k, and the natural tail begins at some τ ≤ k.",
+          "reviewer": "site-review-pTP98uaHfx6GiVNBQn8UhYY5_5hmHTfWu1BaRB3LFwc",
+          "scope": "The target takes all eligible depths and the entire natural input tail. Pain’s Theorem 2.3(ii) addresses depth three, and §5.3 treats the final-only convention.",
+          "source_statement": "Pain, arXiv:2603.25677v2, §2.3, Conjecture 2.5 on p. 4, using the modular Ackermann map in §2, Definition 2.1 on p. 2."
+        },
+        "dependencies": "The target imports Mathlib and defines the recursion using Nat.rec and natural remainder. The fixed TrureTuring theorem is cited through a separate proof file.",
+        "domains": "Depth, exponent, input, and threshold are natural numbers including zero. Positive powers of two in scope give moduli at least eight and natural residue outputs.",
+        "evidence": {
+          "audit_sha256": "f673face841762efc8e17c3694d4636fae35ba8b06dd98bb98d140197dd57bd6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd054e8f19c5e3e3af260c2fc73f30291aeca4d465b2ddd1ffb43fe508b57847"
+        },
+        "nonvacuity": "The choices k = m = 3 satisfy the initial bounds, and every eligible threshold has a nonempty tail containing its endpoint.",
+        "preparer": "site-publication-0258eed44921ff3dd7f66e855d20c381f4e6e1ae",
+        "reviewer": "site-review-pTP98uaHfx6GiVNBQn8UhYY5_5hmHTfWu1BaRB3LFwc",
+        "source_sha256": "1ec56941bb7270f52fceef28efbadda1c009a07c6351645e974f0e4f8effc66c",
+        "target_digest": "60200c5482358fa91c8d6d3b3f215f71cae070a1b8bd78f88004ebd3a60eeee2"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Pain"
@@ -34,7 +58,7 @@
         "revision": "0258eed44921ff3dd7f66e855d20c381f4e6e1ae",
         "sha256": "1ec56941bb7270f52fceef28efbadda1c009a07c6351645e974f0e4f8effc66c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60200c5482358fa91c8d6d3b3f215f71cae070a1b8bd78f88004ebd3a60eeee2"
     }
   }

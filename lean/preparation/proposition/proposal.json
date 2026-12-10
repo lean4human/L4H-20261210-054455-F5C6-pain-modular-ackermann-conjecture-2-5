@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $N\\ge 2$, let $\\operatorname{res}_N(x)$ be the least nonnegative residue of $x$ modulo $N$. Define $A_N$ on pairs of natural numbers by the recursion in Definition 2.1.",
+      "id": "least-nonnegative-residue",
+      "lean_fragment": "def painModularAckermann (modulus : Nat) : Nat → Nat → Nat\n  | 0 => fun n => (n + 1) % modulus",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_N(0,n) &= \\operatorname{res}_N(n+1),\\\\",
+      "id": "zero-depth",
+      "lean_fragment": "  | 0 => fun n => (n + 1) % modulus",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_N(m+1,0) &= A_N(m,1),\\\\",
+      "id": "successor-depth-zero-input",
+      "lean_fragment": "  | depth + 1 => fun n =>\n      Nat.rec (painModularAckermann modulus depth 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_N(m+1,n+1) &= A_N\\bigl(m,A_N(m+1,n)\\bigr).",
+      "id": "successor-depth-successor-input",
+      "lean_fragment": "  | depth + 1 => fun n =>\n      Nat.rec (painModularAckermann modulus depth 1)\n        (fun _ value => painModularAckermann modulus depth value) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each natural number $k\\ge 3$, set $N=2^k$ and $c=2^k-3$. For every depth $m\\ge 3$, there exists a natural number $\\tau\\le k$ such that",
+      "id": "bounded-threshold",
+      "lean_fragment": "  ∀ (k : Nat), 3 ≤ k →\n    ∀ m ≥ 3, ∃ τ ≤ k, ∀ n ≥ τ,\n      painModularAckermann (2 ^ k) m n = 2 ^ k - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_N(m,n)=c \\qquad\\text{for all }n\\ge \\tau.",
+      "id": "absorption-tail",
+      "lean_fragment": "    ∀ m ≥ 3, ∃ τ ≤ k, ∀ n ≥ τ,\n      painModularAckermann (2 ^ k) m n = 2 ^ k - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The depth $m$, input $n$, exponent $k$, and threshold $\\tau$ range over natural numbers including zero, subject to the displayed bounds. The input $n$ ranges over all natural numbers at or above $\\tau$.",
+      "id": "natural-number-domains",
+      "lean_fragment": "  ∀ (k : Nat), 3 ≤ k →\n    ∀ m ≥ 3, ∃ τ ≤ k, ∀ n ≥ τ,\n      painModularAckermann (2 ^ k) m n = 2 ^ k - 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0258eed44921ff3dd7f66e855d20c381f4e6e1ae",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the least-residue recursion and asserts eventual absorption at every depth at least three, with the threshold bounded by the exponent.",
+      "credit": "Jean-Christophe Pain states Conjecture 2.5 and proves its depth-three case in Theorem 2.3(ii). The cited TrureTuring declaration proves the complete proposition.",
+      "motivation": "Pain finds absorption at depth three for power-of-two moduli. Conjecture 2.5 asks how far this behavior persists in the recursion hierarchy.",
+      "statement": "For an integer $N\\ge 2$, let $\\operatorname{res}_N(x)$ be the least nonnegative residue of $x$ modulo $N$. Define $A_N$ on pairs of natural numbers by the recursion in Definition 2.1.\n\n$$\n\\begin{aligned}\nA_N(0,n) &= \\operatorname{res}_N(n+1),\\\\\nA_N(m+1,0) &= A_N(m,1),\\\\\nA_N(m+1,n+1) &= A_N\\bigl(m,A_N(m+1,n)\\bigr).\n\\end{aligned}\n$$\n\nFor each natural number $k\\ge 3$, set $N=2^k$ and $c=2^k-3$. For every depth $m\\ge 3$, there exists a natural number $\\tau\\le k$ such that\n\n$$\nA_N(m,n)=c \\qquad\\text{for all }n\\ge \\tau.\n$$",
+      "title": "Pain’s Universal Threshold Absorption Conjecture for Modular Ackermann Maps"
+    },
+    "zh": {
+      "contribution": "形式化目标刻画最小非负剩余递推，并断言每个至少为三的深度都在阈值后恒取同一剩余，且阈值至多为模数的指数。",
+      "credit": "Jean-Christophe Pain 在猜想 2.5 中提出全深度命题，并在定理 2.3(ii) 中证明深度三的情形。所引的 TrureTuring 固定声明证明完整命题。",
+      "motivation": "Pain 在二的幂为模数时证明了深度三的吸收现象。猜想 2.5 问这一现象能否延伸到整个更高深度的递推层次。",
+      "statement": "设整数 $N\\ge 2$，记 $\\operatorname{res}_N(x)$ 为 $x$ 模 $N$ 的最小非负剩余。按定义 2.1，对自然数对递推定义 $A_N$。\n\n$$\n\\begin{aligned}\nA_N(0,n) &= \\operatorname{res}_N(n+1),\\\\\nA_N(m+1,0) &= A_N(m,1),\\\\\nA_N(m+1,n+1) &= A_N\\bigl(m,A_N(m+1,n)\\bigr).\n\\end{aligned}\n$$\n\n对每个自然数 $k\\ge 3$，令 $N=2^k$，$c=2^k-3$。对每个深度 $m\\ge 3$，都存在一个自然数阈值 $\\tau\\le k$，使下式对所有 $n\\ge\\tau$ 成立。\n\n$$\nA_N(m,n)=c\\qquad(n\\ge \\tau).\n$$",
+      "title": "Pain 的模阿克曼映射普适阈值吸收猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054455-F5C6-pain-modular-ackermann-conjecture-2-5",
+  "review_scope": {
+    "boundary_cases": "The definition includes zero depth and zero input. The claim includes k = 3 and m = 3 and the tail endpoint n = τ. A threshold of zero is eligible.",
+    "correspondence": {
+      "conclusion": "For every natural input n ≥ τ, the map takes the value 2^k − 3 at modulus 2^k and depth m.",
+      "correspondence": "The recursion equations are converted to successor indices by Nat.rec. The quantifiers and equality in wishpool_target_prop follow the order of Conjecture 2.5.",
+      "definitions": "The zero row uses the least nonnegative remainder of n + 1. Successor rows begin with the preceding row at one and iterate that row on the previous value.",
+      "hypotheses": "Exponent k and depth m are natural numbers with k ≥ 3 and m ≥ 3, modulus is 2^k, and the natural tail begins at some τ ≤ k.",
+      "reviewer": "site-review-pTP98uaHfx6GiVNBQn8UhYY5_5hmHTfWu1BaRB3LFwc",
+      "scope": "The target takes all eligible depths and the entire natural input tail. Pain’s Theorem 2.3(ii) addresses depth three, and §5.3 treats the final-only convention.",
+      "source_statement": "Pain, arXiv:2603.25677v2, §2.3, Conjecture 2.5 on p. 4, using the modular Ackermann map in §2, Definition 2.1 on p. 2."
+    },
+    "dependencies": "The target imports Mathlib and defines the recursion using Nat.rec and natural remainder. The fixed TrureTuring theorem is cited through a separate proof file.",
+    "domains": "Depth, exponent, input, and threshold are natural numbers including zero. Positive powers of two in scope give moduli at least eight and natural residue outputs.",
+    "nonvacuity": "The choices k = m = 3 satisfy the initial bounds, and every eligible threshold has a nonempty tail containing its endpoint.",
+    "preparer": "site-publication-0258eed44921ff3dd7f66e855d20c381f4e6e1ae",
+    "reviewer": "site-review-pTP98uaHfx6GiVNBQn8UhYY5_5hmHTfWu1BaRB3LFwc",
+    "source_sha256": "1ec56941bb7270f52fceef28efbadda1c009a07c6351645e974f0e4f8effc66c",
+    "target_digest": "60200c5482358fa91c8d6d3b3f215f71cae070a1b8bd78f88004ebd3a60eeee2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Pain"
+    ],
+    "locator": "arXiv:2603.25677v2, §2.3, Conjecture 2.5 (Universal threshold absorption), printed and PDF p. 4. §2, Definition 2.1, printed and PDF p. 2.",
+    "path": "README.md",
+    "prior_credit": "Pain proves the depth-three case in Theorem 2.3(ii) and poses the general claim in Conjecture 2.5. The cited fixed TrureTuring declaration proves the claim for all exponents and depths in scope.\n\nPain 在定理 2.3(ii) 中证明了深度为 3 的情形，并在猜想 2.5 中提出一般结论。所引 TrureTuring 固定声明证明了题设范围内所有指数与深度的情形。",
+    "revision": "0258eed44921ff3dd7f66e855d20c381f4e6e1ae",
+    "sha256": "1ec56941bb7270f52fceef28efbadda1c009a07c6351645e974f0e4f8effc66c"
+  },
+  "source_digest": "1ec56941bb7270f52fceef28efbadda1c009a07c6351645e974f0e4f8effc66c",
+  "sources": {
+    "README.md": {
+      "sha256": "1ec56941bb7270f52fceef28efbadda1c009a07c6351645e974f0e4f8effc66c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least nonnegative residue recursion in Pain's Definition 2.1. -/\ndef painModularAckermann (modulus : Nat) : Nat → Nat → Nat\n  | 0 => fun n => (n + 1) % modulus\n  | depth + 1 => fun n =>\n      Nat.rec (painModularAckermann modulus depth 1)\n        (fun _ value => painModularAckermann modulus depth value) n\n\n/-- Pain's Conjecture 2.5 on universal threshold absorption. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Nat), 3 ≤ k →\n    ∀ m ≥ 3, ∃ τ ≤ k, ∀ n ≥ τ,\n      painModularAckermann (2 ^ k) m n = 2 ^ k - 3\n",
+    "state": "preparing",
+    "target_digest": "60200c5482358fa91c8d6d3b3f215f71cae070a1b8bd78f88004ebd3a60eeee2"
+  },
+  "target_id": "proposition"
+}
