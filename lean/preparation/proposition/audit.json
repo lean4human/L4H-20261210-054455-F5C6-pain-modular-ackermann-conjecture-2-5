@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recursion includes both zero indices. For the smallest conjecture exponent k = 3, the modulus is eight and every remainder is defined.",
+      "clause": "least-nonnegative-residue",
+      "conclusion": "The declared Nat output at depth zero is the canonical residue, and each successor-depth branch returns an output of the preceding row.",
+      "definitions": "For each natural argument x and positive modulus, Nat remainder agrees with the least nonnegative representative of x modulo that modulus.",
+      "dependencies": "The source uses the canonical projection in Definition 2.1. The finite residue range follows from positive-modulus remainder and the recursion into the preceding row.",
+      "hypotheses": "The target supplies modulus two to the power k with k at least three, so every modulus used in the claim is at least eight.",
+      "nonvacuity": "The allowed moduli include eight and both natural input domains include zero, so the defining clauses have actual arguments.",
+      "quantifiers": "Definition 2.1 fixes an integer modulus at least two and defines the map for every pair of nonnegative integers.",
+      "scope_and_credit": "Jean-Christophe Pain gives this least-residue convention in §2, Definition 2.1. The target applies it at powers of two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the equation reduces to the residue of one. At n = N − 1 it gives the residue zero, as expected.",
+      "clause": "zero-depth",
+      "conclusion": "At depth zero the map is the least nonnegative residue of n + 1, exactly as in the first line of the source recursion.",
+      "definitions": "The Lean branch first forms the natural number n + 1 and then takes its remainder by the declared modulus.",
+      "dependencies": "The first equation uses natural addition and remainder, and supplies the depth base for the successor-depth recursion.",
+      "hypotheses": "The positive modulus comes from Definition 2.1 and is ensured in the target by the choice of two to the power k.",
+      "nonvacuity": "The natural argument n = 0 is admitted, including for the conjecture modulus eight, where the depth-zero value is one.",
+      "quantifiers": "The zero-depth rule holds for each natural input n and every modulus in the domain of Definition 2.1.",
+      "scope_and_credit": "This is the first case in Pain’s Definition 2.1. Depth zero serves the definition of the hierarchy used by Conjecture 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the equation gives the input-zero value at depth one by evaluating depth zero at input one.",
+      "clause": "successor-depth-zero-input",
+      "conclusion": "Evaluating Nat.rec at zero returns its initial value, yielding A_N(m + 1, 0) = A_N(m, 1).",
+      "definitions": "The zero branch of Nat.rec is initialized by evaluating the row at depth m at the natural argument one.",
+      "dependencies": "This case uses the initialized value of Nat.rec and calls the already defined row at the preceding depth.",
+      "hypotheses": "A successor depth is always positive and the input to the current row is precisely the natural number zero.",
+      "nonvacuity": "The predecessor depth m = 0 and input zero instantiate this clause for every permitted modulus.",
+      "quantifiers": "For every predecessor depth m, the equation fixes the zero input of the successor depth m + 1.",
+      "scope_and_credit": "Pain’s positive-depth, zero-input case uses m − 1. Writing the current depth as m + 1 yields the same case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the step extends the initial value to input one. At m = 0 the outer call is to the depth-zero row.",
+      "clause": "successor-depth-successor-input",
+      "conclusion": "The recursive step gives A_N(m + 1, n + 1) = A_N(m, A_N(m + 1, n)), preserving the order and nesting of the two calls.",
+      "definitions": "The Nat.rec step receives the value from the same row at n and passes it as an argument to the preceding row.",
+      "dependencies": "The inner value is provided by Nat.rec. The outer step uses the structurally preceding depth and preserves the least-residue output.",
+      "hypotheses": "Both indices of the current call have successor form. The previous same-row value is a natural input to the preceding row.",
+      "nonvacuity": "With m = n = 0 the clause already determines a value at depth one and input one for any eligible modulus.",
+      "quantifiers": "Every pair of natural predecessor indices m and n gives the rule at positive depth m + 1 and positive input n + 1.",
+      "scope_and_credit": "This is the third case in Pain’s Definition 2.1. Section 5.3 defines a separate final-only reduction convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k = 3, m = 3, τ = 0 and τ = k whenever the chosen threshold satisfies the tail condition.",
+      "clause": "bounded-threshold",
+      "conclusion": "The chosen threshold may depend on both m and k and must work for every subsequent natural input in its tail.",
+      "definitions": "The modulus is 2^k and the absorbed residue is 2^k − 3. The natural subtraction agrees with integer subtraction in the permitted range.",
+      "dependencies": "The modulus, absorbed value and predicate use the same k throughout, and the map is the recursion from Definition 2.1.",
+      "hypotheses": "The exponent and depth lower bounds are independently inclusive at three, and the allowed threshold is at most k.",
+      "nonvacuity": "Both lower bounds admit three, and for any permitted k the set of candidate natural thresholds from zero through k is nonempty.",
+      "quantifiers": "The order is every natural k with k ≥ 3, every natural m with m ≥ 3, then some natural threshold τ with τ ≤ k.",
+      "scope_and_credit": "This is Pain’s Conjecture 2.5, which permits a threshold for each depth. Pain’s Theorem 2.3(ii) gives the depth-three case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first input in the tail is n = τ, and arbitrarily large natural inputs, including inputs at least the modulus, are covered.",
+      "clause": "absorption-tail",
+      "conclusion": "The target asserts equality with the canonical residue 2^k − 3 throughout the entire tail, in the positive direction of the conjecture.",
+      "definitions": "The left side uses the previously defined modular Ackermann map at depth m and input n. The constant is the natural number 2^k − 3.",
+      "dependencies": "Only the three defining recursion cases, the power-of-two specialization and the quantified threshold are needed to state the equality.",
+      "hypotheses": "The input hypothesis is τ ≤ n in expanded notation. Definition 2.1 gives the recursion on all natural inputs.",
+      "nonvacuity": "For every threshold the tail contains n = τ, so the final universal implication has inputs satisfying its premise.",
+      "quantifiers": "All natural inputs n at or above the chosen τ are quantified after the existential threshold has been selected.",
+      "scope_and_credit": "The universal equality is the conclusion of Conjecture 2.5 by Pain. The bounded-tail equality at depth three was proved in Theorem 2.3(ii).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is available as a threshold and the case n = 0 is covered by the conjecture when the selected threshold equals zero.",
+      "clause": "natural-number-domains",
+      "conclusion": "Every natural n with τ ≤ n is in the tail. In Lean the final equality is an equality of Nat outputs.",
+      "definitions": "Nat is the type of nonnegative integers, matching the input domain in Definition 2.1 and the depth and threshold indices in the conjecture.",
+      "dependencies": "Natural order, power, subtraction and the natural-to-natural recursion determine all domains used by the proposition.",
+      "hypotheses": "Membership in Nat permits zero. The separate local inequalities still enforce k ≥ 3, m ≥ 3, τ ≤ k and n ≥ τ.",
+      "nonvacuity": "Taking k = m = 3 meets the opening bounds, and for any admissible threshold its own value is a valid tail input.",
+      "quantifiers": "The type of k is explicit. The types of m, n and τ are natural numbers by their use in the map and threshold inequalities.",
+      "scope_and_credit": "The assumptions spell out the natural-input domain of Pain’s Definition 2.1 and the index ranges of Conjecture 2.5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd054e8f19c5e3e3af260c2fc73f30291aeca4d465b2ddd1ffb43fe508b57847",
+  "repository": "lean4human/L4H-20261210-054455-F5C6-pain-modular-ackermann-conjecture-2-5",
+  "reviewer_operation": "site-review-pTP98uaHfx6GiVNBQn8UhYY5_5hmHTfWu1BaRB3LFwc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 2.1 on p. 2 fixes the residue convention and all three recursion cases. The conjecture on p. 4 fixes the modulus and absorbed value, then quantifies over the exponent, depth, bounded threshold and full natural input tail in that order. The frozen manuscript and Lean target carry all these data. Theorem 2.3(ii) covers depth three and §5.3 studies the final-only variant. The paper credits Pain with the general conjecture and gives the depth-three proof. The fixed TrureTuring declaration supplies a separate complete proof.",
+  "source_digest": "1ec56941bb7270f52fceef28efbadda1c009a07c6351645e974f0e4f8effc66c",
+  "target_id": "proposition"
+}
